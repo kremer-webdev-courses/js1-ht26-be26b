@@ -1,20 +1,59 @@
-import API_KEY from "./config.js"
+import {
+    getPosition,
+    getCurrentWeather,
+    getForcast
+} from "./service.js"
 
 const weatherForm = document.getElementById("weather-form")
 const cityInput = document.getElementById("city-input")
+const weatherStatus = document.getElementById("weather-status")
+const currentWeatherContainer = document.getElementById("current-weather-container")
+const forecastContainer = document.getElementById("forecast-container")
 
-const API_URL = "https://api.openweathermap.org/data/2.5/weather"
+const currentWeatherCard = (currentWeather) => {
+    const weatherCard = document.createElement("article")
+    const city = document.createElement("h2")
+    const icon = document.createElement("img")
+    const temp = document.createElement("p")
+    const desc = document.createElement("p")
 
-const getCurrentWeather = async (city) => {
-    const response = await fetch(`${API_URL}?q=${city}&units=metric&lang=sv&appid=${API_KEY}`)
+    city.textContent = currentWeather.name
+    icon.src = `https://openweathermap.org/img/wn/${currentWeather.weather[0].icon}@2x.png`
+    temp.textContent = currentWeather.main.temp
+    desc.textContent = currentWeather.weather[0].description
 
-    if (!response.ok) {
-        throw new Error(`Kunde inte hämta väderdata för ${city}`, response.status)
+    weatherCard.append(city, icon, temp, desc)
+
+    return weatherCard
+}
+
+const forecastCard = (forecastItem) => {
+    console.log(forecastItem)
+}
+
+const renderWeather = async (city) => {
+    currentWeatherContainer.innerHTML = ""
+    weatherStatus.textContent = "Hämtar väder..."
+
+    try {
+        const { lat, lon } = await getPosition(city)
+
+        const currentWeather = await getCurrentWeather(lat, lon)
+
+        const forecasts = await getForcast(lat, lon)
+
+        const weatherCard = currentWeatherCard(currentWeather)
+
+        forecasts.forEach((forecastItem) => {
+            forecastCard(forecastItem)
+        })
+
+        currentWeatherContainer.append(weatherCard)
+
+        weatherStatus.textContent = ""
+    } catch (error) {
+        weatherStatus.textContent = `Någonting gick fel, ${error.message}`
     }
-
-    const currentWeather = await response.json()
-
-    return currentWeather
 }
 
 weatherForm.addEventListener("submit", async (e) => {
@@ -22,7 +61,5 @@ weatherForm.addEventListener("submit", async (e) => {
 
     const city = cityInput.value.trim()
 
-    const currentWeather = await getCurrentWeather(city)
-
-    console.log(currentWeather)
+    renderWeather(city)
 })
