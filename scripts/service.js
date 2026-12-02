@@ -12,7 +12,7 @@ export const getPosition = async (city) => {
     const position = await response.json()
 
     if (position.length === 0) {
-        throw new Error(`det finns ingen postion att hämta för ${city}`)
+        throw new Error(`det finns ingen position att hämta för ${city}`)
     }
 
     return position[0]

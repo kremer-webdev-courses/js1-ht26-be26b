@@ -22,11 +22,9 @@ const renderWeather = async (city) => {
         const { lat, lon } = await getPosition(city)
 
         const currentWeather = await getCurrentWeather(lat, lon)
-
         renderCurrentWeather(currentWeather)
 
         const forecasts = await getForcast(lat, lon)
-
         renderForcast(forecasts)
 
         renderStatus("")

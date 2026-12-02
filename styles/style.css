@@ -45,7 +45,7 @@ header {
     border-bottom: 4px solid var(--blue);
 }
 
-header nav {
+.site-header__inner {
     max-width: 1100px;
     margin: 0 auto;
     padding: 1rem 1.5rem;
@@ -54,18 +54,33 @@ header nav {
     gap: 2rem;
 }
 
-header nav::before {
-    content: "Väder";
+.site-header__logo {
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: 0.02em;
+    color: #fff;
+    text-decoration: none;
 }
 
-header nav::after {
-    content: "Prognoser  ·  Varningar  ·  Klimat  ·  Data";
-    white-space: pre;
+.site-nav__list {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav__link {
     font-size: 0.95rem;
+    color: #fff;
+    text-decoration: none;
     opacity: 0.85;
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+    opacity: 1;
+    text-decoration: underline;
 }
 
 /* ---------- Main ---------- */
@@ -279,14 +294,14 @@ footer {
     font-size: 0.9rem;
 }
 
-footer::before {
-    content: "Väderdata från OpenWeatherMap";
+footer p {
+    margin: 0;
 }
 
 /* ---------- Mobil ---------- */
 
 @media (max-width: 600px) {
-    header nav::after {
+    .site-nav {
         display: none;
     }
 

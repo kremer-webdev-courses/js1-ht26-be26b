@@ -1,4 +1,5 @@
 const currentWeatherContainer = document.getElementById("current-weather-container")
+const detailWeatherContainer = document.getElementById("detail-weather-container")
 const forecastContainer = document.getElementById("forecast-container")
 const weatherStatus = document.getElementById("weather-status")
 
@@ -28,6 +29,23 @@ const createCurrentWeatherCard = (currentWeather) => {
     return weatherCard
 }
 
+const createDetailWeatherCard = (currentWeather) => {
+    const detailWeatherCard = document.createElement("article")
+    const city = document.createElement("h2")
+    const icon = document.createElement("img")
+    const temp = document.createElement("p")
+    const desc = document.createElement("p")
+
+    city.textContent = currentWeather.name
+    icon.src = `https://openweathermap.org/img/wn/${currentWeather.weather[0].icon}@2x.png`
+    temp.textContent = `${Math.round(currentWeather.main.temp)} °C`
+    desc.textContent = currentWeather.weather[0].description
+
+    weatherCard.append(city, icon, temp, desc)
+
+    return detailWeatherCard
+}
+
 export const createForecastCard = (forecastItem) => {
     const forecastCard = document.createElement("article")
     const date = document.createElement("h3")
@@ -51,6 +69,12 @@ export const renderCurrentWeather = (currentWeather) => {
     currentWeatherContainer.append(weatherCard)
 }
 
+export const renderDetails = (currentWeather) => {
+    const detailWeatherCard = createDetailWeatherCard(currentWeather)
+
+    detailWeatherContainer.append(detailWeatherCard)
+}
+
 export const renderForcast = (forecasts) => {
     const middayForecasts = forecasts.filter(forecastItem => forecastItem.dt_txt.includes("12:00:00"))
 
@@ -58,4 +82,5 @@ export const renderForcast = (forecasts) => {
         forecastContainer.append(createForecastCard(forecastItem))
     })
 }
+
 
