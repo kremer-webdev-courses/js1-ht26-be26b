@@ -1,0 +1,305 @@
+/* ==========================================================
+   Väderapp – stil inspirerad av smhi.se
+   Mörkblå header/footer, ljus blågrå bakgrund, vita kort,
+   tydlig typografi och blå accentfärg.
+   ========================================================== */
+
+:root {
+    --navy: #002d5a;
+    --navy-dark: #001e3d;
+    --blue: #0065bd;
+    --blue-hover: #004f94;
+    --blue-light: #e5f0fa;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #5b6770;
+    --border: #d5dde5;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0, 30, 61, 0.12);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+}
+
+/* ---------- Header ---------- */
+
+header {
+    background: var(--navy);
+    color: #fff;
+    border-bottom: 4px solid var(--blue);
+}
+
+header nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+header nav::before {
+    content: "Väder";
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+header nav::after {
+    content: "Prognoser  ·  Varningar  ·  Klimat  ·  Data";
+    white-space: pre;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+/* ---------- Main ---------- */
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+/* ---------- Sökformulär ---------- */
+
+#weather-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+#weather-form label {
+    font-weight: 600;
+    color: var(--navy);
+}
+
+#city-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.75rem 1rem;
+    font: inherit;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    transition: border-color 0.15s;
+}
+
+#city-input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-light);
+}
+
+#weather-form button {
+    padding: 0.75rem 1.5rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--blue);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+#weather-form button:hover {
+    background: var(--blue-hover);
+}
+
+#weather-form button:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+}
+
+/* ---------- Statusmeddelande ---------- */
+
+#weather-status {
+    margin: 1rem 0;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+#weather-status:empty {
+    display: none;
+}
+
+/* ---------- Aktuellt väder ---------- */
+
+#current-weather-container {
+    margin-top: 1.5rem;
+}
+
+#current-weather-container article {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas:
+        "city city city"
+        "icon temp desc";
+    align-items: center;
+    column-gap: 1rem;
+    padding: 1.5rem 2rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+#current-weather-container h2 {
+    grid-area: city;
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+#current-weather-container img {
+    grid-area: icon;
+    width: 100px;
+    height: 100px;
+}
+
+#current-weather-container p {
+    margin: 0;
+}
+
+#current-weather-container p:nth-of-type(1) {
+    grid-area: temp;
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1;
+}
+
+#current-weather-container p:nth-of-type(2) {
+    grid-area: desc;
+    font-size: 1.25rem;
+}
+
+#current-weather-container p:nth-of-type(2)::first-letter,
+#forecast-container p:nth-of-type(2)::first-letter {
+    text-transform: uppercase;
+}
+
+/* ---------- Prognos ---------- */
+
+#forecast-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+#forecast-container:not(:empty)::before {
+    content: "Prognos kommande dagar";
+    grid-column: 1 / -1;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+#forecast-container article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    text-align: center;
+    background: var(--card);
+    border-top: 4px solid var(--blue);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#forecast-container article:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 30, 61, 0.15);
+}
+
+#forecast-container h3 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+#forecast-container img {
+    width: 72px;
+    height: 72px;
+}
+
+#forecast-container p {
+    margin: 0;
+}
+
+#forecast-container p:nth-of-type(1) {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+#forecast-container p:nth-of-type(2) {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    background: var(--navy-dark);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+footer::before {
+    content: "Väderdata från OpenWeatherMap";
+}
+
+/* ---------- Mobil ---------- */
+
+@media (max-width: 600px) {
+    header nav::after {
+        display: none;
+    }
+
+    #current-weather-container article {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "city city"
+            "icon temp"
+            "desc desc";
+        padding: 1.25rem;
+    }
+
+    #weather-form button {
+        width: 100%;
+    }
+}

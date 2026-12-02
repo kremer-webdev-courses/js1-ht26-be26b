@@ -4,55 +4,34 @@ import {
     getForcast
 } from "./service.js"
 
+import {
+    renderStatus,
+    clearWeather,
+    renderCurrentWeather,
+    renderForcast
+} from "./render.js"
+
 const weatherForm = document.getElementById("weather-form")
 const cityInput = document.getElementById("city-input")
-const weatherStatus = document.getElementById("weather-status")
-const currentWeatherContainer = document.getElementById("current-weather-container")
-const forecastContainer = document.getElementById("forecast-container")
-
-const currentWeatherCard = (currentWeather) => {
-    const weatherCard = document.createElement("article")
-    const city = document.createElement("h2")
-    const icon = document.createElement("img")
-    const temp = document.createElement("p")
-    const desc = document.createElement("p")
-
-    city.textContent = currentWeather.name
-    icon.src = `https://openweathermap.org/img/wn/${currentWeather.weather[0].icon}@2x.png`
-    temp.textContent = currentWeather.main.temp
-    desc.textContent = currentWeather.weather[0].description
-
-    weatherCard.append(city, icon, temp, desc)
-
-    return weatherCard
-}
-
-const forecastCard = (forecastItem) => {
-    console.log(forecastItem)
-}
 
 const renderWeather = async (city) => {
-    currentWeatherContainer.innerHTML = ""
-    weatherStatus.textContent = "Hämtar väder..."
+    clearWeather()
+    renderStatus("Hämtar väder...")
 
     try {
         const { lat, lon } = await getPosition(city)
 
         const currentWeather = await getCurrentWeather(lat, lon)
 
+        renderCurrentWeather(currentWeather)
+
         const forecasts = await getForcast(lat, lon)
 
-        const weatherCard = currentWeatherCard(currentWeather)
+        renderForcast(forecasts)
 
-        forecasts.forEach((forecastItem) => {
-            forecastCard(forecastItem)
-        })
-
-        currentWeatherContainer.append(weatherCard)
-
-        weatherStatus.textContent = ""
+        renderStatus("")
     } catch (error) {
-        weatherStatus.textContent = `Någonting gick fel, ${error.message}`
+        renderStatus(`Någonting gick fel, ${error.message}`)
     }
 }
 
