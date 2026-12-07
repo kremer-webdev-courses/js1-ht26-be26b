@@ -1,1 +1,7 @@
 scripts/config.js
+# Vite / npm (lagt till inför TypeScript-lektionen så att det inte syns i äldre grenar)
+node_modules/
+dist/
+.env
+*.local
+.DS_Store
