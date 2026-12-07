@@ -1,7 +1,18 @@
-scripts/config.js
-# Vite / npm (lagt till inför TypeScript-lektionen så att det inte syns i äldre grenar)
+# Beroenden och byggfiler
 node_modules/
 dist/
+dist-ssr/
+
+# Hemligheter (API-nycklar m.m.)
 .env
 *.local
+scripts/config.js
+
+# Loggar
+*.log
+
+# Editor / OS
 .DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
