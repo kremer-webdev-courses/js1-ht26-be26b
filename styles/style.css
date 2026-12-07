@@ -168,18 +168,21 @@ h1 {
     display: none;
 }
 
-/* ---------- Aktuellt väder ---------- */
+/* ---------- Aktuellt väder + detaljsida ---------- */
 
-#current-weather-container {
+#current-weather-container,
+#detail-weather-container {
     margin-top: 1.5rem;
 }
 
-#current-weather-container article {
+#current-weather-container article,
+#detail-weather-container article {
     display: grid;
     grid-template-columns: auto auto 1fr;
     grid-template-areas:
         "city city city"
-        "icon temp desc";
+        "icon temp desc"
+        "extra extra extra";
     align-items: center;
     column-gap: 1rem;
     padding: 1.5rem 2rem;
@@ -189,37 +192,83 @@ h1 {
     box-shadow: var(--shadow);
 }
 
-#current-weather-container h2 {
+#current-weather-container h2,
+#detail-weather-container h2 {
     grid-area: city;
     margin: 0;
     font-size: 1.75rem;
 }
 
-#current-weather-container img {
+#current-weather-container img,
+#detail-weather-container img {
     grid-area: icon;
     width: 100px;
     height: 100px;
 }
 
-#current-weather-container p {
+#current-weather-container p,
+#detail-weather-container p {
     margin: 0;
 }
 
-#current-weather-container p:nth-of-type(1) {
+#current-weather-container article > p:nth-of-type(1),
+#detail-weather-container article > p:nth-of-type(1) {
     grid-area: temp;
     font-size: 3.5rem;
     font-weight: 300;
     line-height: 1;
 }
 
-#current-weather-container p:nth-of-type(2) {
+#current-weather-container article > p:nth-of-type(2),
+#detail-weather-container article > p:nth-of-type(2) {
     grid-area: desc;
     font-size: 1.25rem;
 }
 
-#current-weather-container p:nth-of-type(2)::first-letter,
+#current-weather-container article > p:nth-of-type(2)::first-letter,
+#detail-weather-container article > p:nth-of-type(2)::first-letter,
 #forecast-container p:nth-of-type(2)::first-letter {
     text-transform: uppercase;
+}
+
+/* "Läs mer"-länken – samma pillerform som formulärknappen */
+
+#current-weather-container a {
+    grid-area: extra;
+    justify-self: start;
+    margin-top: 1rem;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: #fff;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+#current-weather-container a:hover {
+    background: var(--blue-light);
+}
+
+#current-weather-container a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+/* Detaljrutor på detaljsidan */
+
+#detail-weather-container article > div {
+    grid-area: extra;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+#detail-weather-container article > div p {
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius);
 }
 
 /* ---------- Prognos ---------- */
@@ -305,12 +354,14 @@ footer p {
         display: none;
     }
 
-    #current-weather-container article {
+    #current-weather-container article,
+    #detail-weather-container article {
         grid-template-columns: auto 1fr;
         grid-template-areas:
             "city city"
             "icon temp"
-            "desc desc";
+            "desc desc"
+            "extra extra";
         padding: 1.25rem;
     }
 

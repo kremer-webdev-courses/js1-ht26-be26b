@@ -1,7 +1,10 @@
 import { renderDetails, renderStatus } from "./render.js";
 import { getCurrentWeather, getPosition } from "./service.js";
 
-const showDetails = () => {
+const params = new URLSearchParams(window.location.search)
+const city = params.get("city")
+
+const showDetails = async () => {
 
     if (!city) {
         renderStatus("Ingen stad är vald")
@@ -10,9 +13,9 @@ const showDetails = () => {
     renderStatus("Laddar aktuellt väder...")
 
     try {
-        const { lat, lon } = getPosition(city)
+        const { lat, lon } = await getPosition(city)
 
-        const currentWeather = getCurrentWeather(lat, lon)
+        const currentWeather = await getCurrentWeather(lat, lon)
         renderDetails(currentWeather)
 
         renderStatus("")
