@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS1 - fetch()</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-header__logo">Väder</a>
+            <nav class="site-nav">
+                <ul class="site-nav__list">
+                    <li><a href="#" class="site-nav__link">Prognoser</a></li>
+                    <li><a href="#" class="site-nav__link">Varningar</a></li>
+                    <li><a href="#" class="site-nav__link">Klimat</a></li>
+                    <li><a href="#" class="site-nav__link">Data</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <p id="weather-status"></p>
+
+        <section id="detail-weather-container"></section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Väderdata från OpenWeatherMap</p>
+    </footer>
+
+    <script type="module" src="/src/details.js"></script>
+</body>
+
+</html>
