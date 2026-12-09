@@ -2,20 +2,24 @@ import {
     getPosition,
     getCurrentWeather,
     getForcast
-} from "./service.js"
+} from "./service.ts"
 
 import {
     renderStatus,
     clearWeather,
     renderCurrentWeather,
     renderForcast
-} from "./render.js"
-import { loadCity, saveCity } from "./storage.js";
+} from "./render.ts"
+import { loadCity, saveCity } from "./storage.ts"
 
 const weatherForm = document.getElementById("weather-form")
 const cityInput = document.getElementById("city-input")
 
-const renderWeather = async (city) => {
+if (!weatherForm || !(cityInput instanceof HTMLInputElement)) {
+    throw new Error("Saknas formulär och/eller input")
+}
+
+const renderWeather = async (city: string) => {
     clearWeather()
     renderStatus("Hämtar väder...")
 
@@ -32,7 +36,9 @@ const renderWeather = async (city) => {
 
         saveCity(currentWeather.name)
     } catch (error) {
-        renderStatus(`Någonting gick fel, ${error.message}`)
+        if (error instanceof Error) {
+            renderStatus(`Någonting gick fel, ${error.message}`)
+        }
     }
 }
 

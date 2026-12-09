@@ -8,6 +8,7 @@ const showDetails = async () => {
 
     if (!city) {
         renderStatus("Ingen stad är vald")
+        return
     }
 
     renderStatus("Laddar aktuellt väder...")
@@ -20,9 +21,10 @@ const showDetails = async () => {
 
         renderStatus("")
     } catch (error) {
-        renderStatus(`Någonting gick fel, ${error.message}`)
+        if (error instanceof Error) {
+            renderStatus(`Någonting gick fel, ${error.message}`)
+        }
     }
-
 }
 
 showDetails()

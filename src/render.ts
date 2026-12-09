@@ -1,18 +1,23 @@
+import type { CurrentWeather, ForecastItem } from "./type.ts";
+
 const currentWeatherContainer = document.getElementById("current-weather-container")
 const detailWeatherContainer = document.getElementById("detail-weather-container")
 const forecastContainer = document.getElementById("forecast-container")
 const weatherStatus = document.getElementById("weather-status")
 
-export const renderStatus = (message) => {
+export const renderStatus = (message: string) => {
+    if (!weatherStatus) return
+
     weatherStatus.textContent = message
 }
 
 export const clearWeather = () => {
+    if (!currentWeatherContainer || !forecastContainer) return
     currentWeatherContainer.innerHTML = ""
     forecastContainer.innerHTML = ""
 }
 
-const createCurrentWeatherCard = (currentWeather) => {
+const createCurrentWeatherCard = (currentWeather: CurrentWeather) => {
     const weatherCard = document.createElement("article")
     const city = document.createElement("h2")
     const icon = document.createElement("img")
@@ -32,7 +37,7 @@ const createCurrentWeatherCard = (currentWeather) => {
     return weatherCard
 }
 
-const createDetailWeatherCard = (currentWeather) => {
+const createDetailWeatherCard = (currentWeather: CurrentWeather) => {
     const detailWeatherCard = document.createElement("article")
     const city = document.createElement("h2")
     const icon = document.createElement("img")
@@ -47,7 +52,7 @@ const createDetailWeatherCard = (currentWeather) => {
     const sunset = document.createElement("p")
     const details = document.createElement("div")
 
-    const formatTime = (timestamp) => new Date(timestamp * 1000).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" })
+    const formatTime = (timestamp: number) => new Date(timestamp * 1000).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" })
 
     city.textContent = currentWeather.name
     icon.src = `https://openweathermap.org/img/wn/${currentWeather.weather[0].icon}@2x.png`
@@ -67,7 +72,7 @@ const createDetailWeatherCard = (currentWeather) => {
     return detailWeatherCard
 }
 
-export const createForecastCard = (forecastItem) => {
+export const createForecastCard = (forecastItem: ForecastItem) => {
     const forecastCard = document.createElement("article")
     const date = document.createElement("h3")
     const icon = document.createElement("img")
@@ -84,22 +89,28 @@ export const createForecastCard = (forecastItem) => {
     return forecastCard
 }
 
-export const renderCurrentWeather = (currentWeather) => {
+export const renderCurrentWeather = (currentWeather: CurrentWeather) => {
     const weatherCard = createCurrentWeatherCard(currentWeather)
+
+    if (!currentWeatherContainer) return
 
     currentWeatherContainer.append(weatherCard)
 }
 
-export const renderDetails = (currentWeather) => {
+export const renderDetails = (currentWeather: CurrentWeather) => {
     const detailWeatherCard = createDetailWeatherCard(currentWeather)
+
+    if (!detailWeatherContainer) return
 
     detailWeatherContainer.append(detailWeatherCard)
 }
 
-export const renderForcast = (forecasts) => {
+export const renderForcast = (forecasts: ForecastItem[]) => {
     const middayForecasts = forecasts.filter(forecastItem => forecastItem.dt_txt.includes("12:00:00"))
 
-    middayForecasts.forEach((forecastItem) => {
+    if (!forecastContainer) return
+
+    middayForecasts.forEach((forecastItem: ForecastItem) => {
         forecastContainer.append(createForecastCard(forecastItem))
     })
 }
